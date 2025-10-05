@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ship It & Speak — Buddy program tech-to-tech en Discord</title>
+  <meta name="description" content="Landing de Ship It & Speak: programa de buddies tech-to-tech en Discord para ganar confianza hablando inglés en reuniones reales (stand-ups, incident reviews, retros)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // ================================
+    // 🔧 CONFIGURACIÓN DEL FORMULARIO
+    // Reemplaza esta URL con tu endpoint final cuando lo tengas.
+    // Mientras tanto, se usará httpbin.org/post para pruebas.
+    // ================================
+    const FORM_ENDPOINT = "https://httpbin.org/post";
+  </script>
+  <style>
+    /* Decorativos sutiles */
+    .grain {
+      position: relative;
+      isolation: isolate;
+    }
+    .grain::after {
+      content: "";
+      position: absolute; inset: 0;
+      opacity: .06; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+    .shine {
+      background: radial-gradient(1000px 500px at 10% -10%, rgba(59,130,246,.20), transparent 60%),
+                  radial-gradient(800px 400px at 90% -20%, rgba(16,185,129,.18), transparent 60%),
+                  radial-gradient(700px 500px at 50% 120%, rgba(99,102,241,.18), transparent 60%);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 selection:bg-emerald-400 selection:text-slate-900">
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-slate-950/60 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 text-slate-900 font-black">S</span>
+        <span class="font-semibold tracking-tight">Ship It & Speak</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm">
+        <a href="#como-funciona" class="hover:text-emerald-300 transition">Cómo funciona</a>
+        <a href="#beneficios" class="hover:text-emerald-300 transition">Beneficios</a>
+        <a href="#personas" class="hover:text-emerald-300 transition">Para quién</a>
+        <a href="#contacto" class="px-4 py-2 rounded-xl bg-emerald-400 text-slate-900 font-semibold hover:brightness-110 transition">Quiero más info</a>
+      </nav>
+      <button class="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-xl bg-white/5 hover:bg-white/10" aria-label="Abrir menú" onclick="document.getElementById('mnav').classList.toggle('hidden')">
+        ☰
+      </button>
+    </div>
+    <div id="mnav" class="md:hidden hidden border-t border-white/5">
+      <div class="px-4 py-3 flex flex-col gap-3 text-sm">
+        <a href="#como-funciona" class="hover:text-emerald-300 transition">Cómo funciona</a>
+        <a href="#beneficios" class="hover:text-emerald-300 transition">Beneficios</a>
+        <a href="#personas" class="hover:text-emerald-300 transition">Para quién</a>
+        <a href="#contacto" class="px-4 py-2 rounded-xl bg-emerald-400 text-slate-900 font-semibold w-max hover:brightness-110 transition">Quiero más info</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="shine grain relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <!-- Imagen de fondo principal (puedes sustituir por una local si la añades) -->
+      <!-- NOTA: Las URL de Freepik son páginas, no archivos directos. Usa tus imágenes locales cuando las tengas. -->
+      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1529336953128-a85760f58f20?q=80&w=1974&auto=format&fit=crop')] bg-cover bg-center opacity-20"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <div class="grid md:grid-cols-2 items-center gap-10">
+        <div>
+          <h1 class="text-4xl/tight sm:text-5xl/tight font-black tracking-tight">
+            Gana confianza en inglés para <span class="text-emerald-400">reuniones reales</span> — sin traductores.
+          </h1>
+          <p class="mt-5 text-slate-300 text-lg">
+            Ship It & Speak es un <span class="font-semibold">buddy program tech-to-tech en Discord</span> que te empareja con nativos del sector para practicar
+            stand-ups, incident reviews y retros, con guiones y feedback simple.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#contacto" class="px-6 py-3 rounded-xl bg-emerald-400 text-slate-900 font-semibold hover:brightness-110 transition">Solicitar acceso</a>
+            <a href="#como-funciona" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 transition">Ver cómo funciona</a>
+          </div>
+
+          <!-- Mini badges -->
+          <div class="mt-8 flex flex-wrap items-center gap-4 text-sm text-slate-300">
+            <div class="inline-flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span> 20–25 min por sesión
+            </div>
+            <div class="inline-flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-sky-400"></span> Guiones reales de reuniones
+            </div>
+            <div class="inline-flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-violet-400"></span> Buddy nativo tech
+            </div>
+          </div>
+        </div>
+
+        <!-- Galería lateral con tus URLs -->
+        <div class="grid grid-cols-2 gap-4">
+          <!-- Las siguientes tarjetas usan tus enlaces de Freepik como referencia visual -->
+          <a href="https://www.freepik.es/foto-gratis/escritorio-alto-angulo-herramientas-viaje_5657080.htm#fromView=search&page=3&position=0&uuid=656c4ed1-70a5-4e4e-9ae0-5e92f56d861c&query=expats+working" target="_blank" class="block rounded-2xl overflow-hidden ring-1 ring-white/10 hover:ring-white/20 transition">
+            <img loading="lazy" alt="Workspace & tools" class="w-full h-40 object-cover"
+                 src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1600&auto=format&fit=crop" />
+          </a>
+          <a href="https://www.freepik.es/foto-gratis/mujer-vista-lateral-que-trabaja-como-agente-viajes_43568685.htm#fromView=search&page=3&position=32&uuid=656c4ed1-70a5-4e4e-9ae0-5e92f56d861c&query=expats+working" target="_blank" class="block rounded-2xl overflow-hidden ring-1 ring-white/10 hover:ring-white/20 transition">
+            <img loading="lazy" alt="Agent working" class="w-full h-56 object-cover"
+                 src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop" />
+          </a>
+          <a href="https://www.freepik.es/foto-gratis/mujer-tiro-completo-trabajando-forma-remota_16693797.htm#fromView=search&page=4&position=32&uuid=656c4ed1-70a5-4e4e-9ae0-5e92f56d861c&query=expats+working" target="_blank" class="col-span-2 block rounded-2xl overflow-hidden ring-1 ring-white/10 hover:ring-white/20 transition">
+            <img loading="lazy" alt="Remote work" class="w-full h-56 object-cover"
+                 src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=2000&auto=format&fit=crop" />
+          </a>
+          <!-- Si añades imágenes locales, cámbialas aquí:
+               <img src="./tu-imagen-local-1.jpg" ... />
+               <img src="./tu-imagen-local-2.png" ... /> -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section id="beneficios" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Beneficios para equipos técnicos</h2>
+        <p class="mt-4 text-slate-300">Diseñado para perfiles de 26–41 años en España que necesitan fluidez en reuniones de seguimiento sin depender de traductores.</p>
+      </div>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <div class="text-emerald-400 text-2xl">✅</div>
+          <h3 class="mt-3 font-semibold">Confianza > gramática</h3>
+          <p class="mt-2 text-slate-300 text-sm">Enfoque práctico para tomar la palabra, clarificar ideas y cerrar acuerdos, aunque no sea “perfecto”.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <div class="text-sky-400 text-2xl">🎯</div>
+          <h3 class="mt-3 font-semibold">Guiones de reuniones reales</h3>
+          <p class="mt-2 text-slate-300 text-sm">Stand-up, incident review, demo de sprint y retro: lo que vives cada semana.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <div class="text-violet-400 text-2xl">🤝</div>
+          <h3 class="mt-3 font-semibold">Buddy nativo tech</h3>
+          <p class="mt-2 text-slate-300 text-sm">Emparejamiento por rol/stack (DevOps, backend, ciberseguridad) para relevancia real.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <div class="text-amber-400 text-2xl">⏱️</div>
+          <h3 class="mt-3 font-semibold">Sesiones 20–25 min</h3>
+          <p class="mt-2 text-slate-300 text-sm">Ritmo sostenible para agendas con poco tiempo.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <div class="text-rose-400 text-2xl">🔐</div>
+          <h3 class="mt-3 font-semibold">Entorno seguro</h3>
+          <p class="mt-2 text-slate-300 text-sm">Código de conducta, no grabaciones sin permiso, feedback tipo “sándwich”.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <div class="text-cyan-400 text-2xl">📈</div>
+          <h3 class="mt-3 font-semibold">Progreso visible</h3>
+          <p class="mt-2 text-slate-300 text-sm">Mini-encuestas tras sesión: turn-taking, claridad y seguridad al intervenir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="como-funciona" class="py-20 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Cómo funciona</h2>
+        <p class="mt-4 text-slate-300">Un flujo simple pensado para validar rápido y sin fricción.</p>
+      </div>
+
+      <ol class="mt-10 grid md:grid-cols-2 gap-6 list-decimal list-inside">
+        <li class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Onboarding en 2 minutos</h3>
+          <p class="mt-2 text-slate-300 text-sm">Cuéntanos tu rol, stack, horario y objetivos (ej: “hablar 2 veces por stand-up”).</p>
+        </li>
+        <li class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Emparejamiento tech-to-tech</h3>
+          <p class="mt-2 text-slate-300 text-sm">Parejas o tríos por afinidad técnica y franja horaria.</p>
+        </li>
+        <li class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Guiones de reunión</h3>
+          <p class="mt-2 text-slate-300 text-sm">Plantillas para stand-up, incident review, retro y demo con frases clave.</p>
+        </li>
+        <li class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Role-play 20–25 min</h3>
+          <p class="mt-2 text-slate-300 text-sm">Rotación de roles y feedback rápido con checklist.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PERSONAS / PARA QUIÉN -->
+  <section id="personas" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">¿Para quién es?</h2>
+        <p class="mt-4 text-slate-300">Técnicos en España (26–41 años) que quieren dejar de depender de traductores en reuniones.</p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Perfeccionista bloqueado</h3>
+          <p class="mt-2 text-slate-300 text-sm">Normaliza el error y gana soltura tomando la palabra.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Ansioso en reuniones</h3>
+          <p class="mt-2 text-slate-300 text-sm">Sesiones predecibles con frases ancla para reducir el bloqueo.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Comparativo con nativos</h3>
+          <p class="mt-2 text-slate-300 text-sm">Buddy nativo + slang controlado en contexto tech.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-white/[.03] ring-1 ring-white/10">
+          <h3 class="font-semibold">Senior pragmático</h3>
+          <p class="mt-2 text-slate-300 text-sm">Práctica estructurada compatible con tu agenda y liderazgo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 border-y border-white/5 shine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl p-8 md:p-12 bg-gradient-to-br from-white/5 to-white/[.03] ring-1 ring-white/10">
+        <div class="grid md:grid-cols-3 gap-8 items-center">
+          <div class="md:col-span-2">
+            <h3 class="text-2xl md:text-3xl font-black tracking-tight">¿Listo para dar el salto?</h3>
+            <p class="mt-3 text-slate-300">Déjanos tus datos y te contactaremos para el piloto de <strong>Ship It & Speak</strong>.</p>
+          </div>
+          <div class="text-right">
+            <a href="#contacto" class="inline-flex px-6 py-3 rounded-xl bg-emerald-400 text-slate-900 font-semibold hover:brightness-110 transition">Hablar con nosotros</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO / FORMULARIO -->
+  <section id="contacto" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight">Contacto</h2>
+        <p class="mt-4 text-slate-300">Cuéntanos de tu equipo y te enviaremos los siguientes pasos. También puedes escribirnos a <a href="mailto:oskargg@gmail.com" class="underline decoration-emerald-400 underline-offset-2">oskargg@gmail.com</a>.</p>
+      </div>
+
+      <form id="leadForm" class="mt-10 grid gap-6 bg-white/[.03] ring-1 ring-white/10 rounded-2xl p-6 md:p-8">
+        <!-- Datos básicos -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="name" class="block text-sm font-medium">Nombre completo</label>
+            <input id="name" name="name" required type="text" placeholder="Tu nombre"
+                   class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium">Email</label>
+            <input id="email" name="email" required type="email" placeholder="tu@empresa.com"
+                   class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+        </div>
+
+        <!-- Empresa / rol -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="company" class="block text-sm font-medium">Empresa</label>
+            <input id="company" name="company" type="text" placeholder="Nombre de tu empresa"
+                   class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+          <div>
+            <label for="role" class="block text-sm font-medium">Rol</label>
+            <input id="role" name="role" type="text" placeholder="Backend, DevOps, SecOps, etc."
+                   class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+        </div>
+
+        <!-- Tamaño equipo / nivel inglés -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="teamSize" class="block text-sm font-medium">Tamaño del equipo</label>
+            <select id="teamSize" name="teamSize" class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400">
+              <option value="">Selecciona…</option>
+              <option>1–3</option>
+              <option>4–8</option>
+              <option>9–15</option>
+              <option>16+</option>
+            </select>
+          </div>
+          <div>
+            <label for="englishLevel" class="block text-sm font-medium">Nivel de inglés</label>
+            <select id="englishLevel" name="englishLevel" class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400">
+              <option value="">Selecciona…</option>
+              <option>A2 (básico)</option>
+              <option>B1 (intermedio)</option>
+              <option>B2 (intermedio alto)</option>
+              <option>C1 (avanzado)</option>
+              <option>C2 (experto)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Disponibilidad / Objetivos -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="availability" class="block text-sm font-medium">Disponibilidad (franja horaria)</label>
+            <input id="availability" name="availability" type="text" placeholder="Ej: L–J 18:00–19:00 CET"
+                   class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+          <div>
+            <label for="goals" class="block text-sm font-medium">Objetivo principal</label>
+            <input id="goals" name="goals" type="text" placeholder="Ej: participar 2 veces por stand-up"
+                   class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400" />
+          </div>
+        </div>
+
+        <!-- Mensaje -->
+        <div>
+          <label for="message" class="block text-sm font-medium">Mensaje (opcional)</label>
+          <textarea id="message" name="message" rows="4" placeholder="Cuéntanos un poco más…"
+                    class="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-400"></textarea>
+        </div>
+
+        <!-- Consentimiento -->
+        <label class="flex items-start gap-3 text-sm">
+          <input id="consent" name="consent" type="checkbox" required
+                 class="mt-1 size-4 rounded border-white/20 bg-white/5 text-emerald-400 focus:ring-emerald-400" />
+          <span>Acepto ser contactado en relación con Ship It & Speak y consiento el tratamiento de mis datos para este fin.</span>
+        </label>
+
+        <!-- Estado -->
+        <div id="formStatus" class="hidden text-sm rounded-xl p-3"></div>
+
+        <div class="flex items-center gap-3">
+          <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-400 text-slate-900 font-semibold hover:brightness-110 transition">
+            Enviar solicitud
+          </button>
+          <p class="text-xs text-slate-400">O escríbenos a <a class="underline decoration-emerald-400 underline-offset-2" href="mailto:oskargg@gmail.com">oskargg@gmail.com</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-slate-400">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <p>© <span id="year"></span> Ship It & Speak. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <a class="hover:text-slate-200 transition" href="#contacto">Contacto</a>
+          <a class="hover:text-slate-200 transition" href="#">Términos</a>
+          <a class="hover:text-slate-200 transition" href="#">Privacidad</a>
+        </div>
+      </div>
+      <p class="mt-3 text-xs">*Las miniaturas del héroe enlazan a las páginas de Freepik que compartiste. Sustituye por imágenes locales si lo deseas para mayor control y rendimiento.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Manejo de envío de formulario con fetch al ENDPOINT configurado
+    const form = document.getElementById('leadForm');
+    const statusBox = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      statusBox.className = "text-sm rounded-xl p-3 bg-white/5 ring-1 ring-white/10";
+      statusBox.textContent = "Enviando...";
+      statusBox.classList.remove('hidden');
+
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error('Respuesta no OK');
+
+        statusBox.className = "text-sm rounded-xl p-3 bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-500/30";
+        statusBox.textContent = "¡Gracias! Hemos recibido tu solicitud. Te contactaremos pronto.";
+        form.reset();
+      } catch (err) {
+        statusBox.className = "text-sm rounded-xl p-3 bg-rose-500/10 text-rose-300 ring-1 ring-rose-500/30";
+        statusBox.textContent = "Hubo un problema al enviar el formulario. Por favor, inténtalo de nuevo o escríbenos a oskargg@gmail.com.";
+      }
+    });
+  </script>
+</body>
+</html>
